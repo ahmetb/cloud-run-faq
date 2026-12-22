@@ -1046,12 +1046,12 @@ private IP address to be accessible from only within the VPC (see
 
 ### How to connect IPs in a VPC network from Cloud Run?
 
-Cloud Run **now has [support][vpc-doc]** for "Serverless VPC Access". This
-feature allows Cloud Run applications to be able to connect private IPs in the
-VPC (but not the other way).
+A Cloud Run service can use [Direct VPC egress][direct-vpc] to reach private
+IP addresses in a VPC network without a connector. You can also use a
+[Serverless VPC Access connector][vpc-doc]. Both options are for connections
+initiated by the Cloud Run service.
 
-This way your Cloud Run applications can connect to private VPC IP addresses
-running:
+For example, your service can connect to:
 
 - GCE VMs
 - Cloud SQL instances
@@ -1064,6 +1064,7 @@ here](https://ahmet.im/blog/cloud-run-vpc-to-kubernetes/) or [refer to the
 official
 documentation][vpc-doc].
 
+[direct-vpc]: https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc
 [vpc-doc]: https://cloud.google.com/run/docs/configuring/connecting-vpc?utm_campaign=CDR_ahm_aap-severless_cloud-run-faq_&utm_source=external&utm_medium=web
 
 ### Are VPC Service Controls supported for Cloud Run?
